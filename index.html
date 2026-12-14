@@ -18,6 +18,10 @@
     content="「こんなのが欲しかった」を、自分の暮らしのリズムに馴染む仕立てに。日々の暮らしや趣味の時間に心地よいリズムを添える個人開発スタジオ ARTPOP &amp; SONS の公式サイト。W+・Kuu・avant などのプロダクトとサポート情報をご案内します。"
   />
   <meta name="theme-color" content="#F8F8F6" />
+  <link rel="icon" href="favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/images/favicon-192x192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/images/apple-touch-icon.png" />
   <link rel="canonical" href="https://artpop-sons.github.io/" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://artpop-sons.github.io/" />
@@ -241,8 +245,22 @@
       color: var(--ink);
       white-space: nowrap;
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
+      gap: 10px;
       transition: opacity 0.2s ease;
+    }
+
+    .brand-logo-mark {
+      width: 30px;
+      height: 30px;
+      display: block;
+      flex-shrink: 0;
+    }
+
+    .brand-logo-text {
+      display: inline-flex;
+      align-items: baseline;
+      line-height: 1;
     }
 
     .brand-logo:hover {
@@ -2238,6 +2256,102 @@
     }
 
     /* ==========================================================================
+       Back to Top Button (Mods Regimental Accent × Sharp Square)
+       ========================================================================== */
+    .back-to-top {
+      position: fixed;
+      right: 22px;
+      bottom: 26px;
+      z-index: 140;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      border: 1px solid var(--hairline-strong);
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(20, 20, 22, 0.08);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transform: translateY(10px);
+      transition:
+        opacity 0.28s var(--ease-needle),
+        transform 0.3s var(--ease-needle),
+        visibility 0s linear 0.28s,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.25s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .back-to-top::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 2.5px;
+      background: linear-gradient(
+        to right,
+        var(--navy) 0%,
+        var(--navy) 70%,
+        var(--bg) 70%,
+        var(--bg) 79%,
+        var(--vermilion) 79%,
+        var(--vermilion) 100%
+      );
+      transition: opacity 0.22s ease;
+    }
+
+    .back-to-top.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateY(0);
+      transition:
+        opacity 0.28s var(--ease-needle),
+        transform 0.3s var(--ease-needle),
+        visibility 0s linear 0s,
+        background-color 0.22s ease,
+        border-color 0.22s ease,
+        color 0.22s ease,
+        box-shadow 0.25s ease;
+    }
+
+    .back-to-top svg {
+      width: 17px;
+      height: 17px;
+      display: block;
+      transition: transform 0.28s var(--ease-needle);
+    }
+
+    .back-to-top:hover {
+      background: var(--navy);
+      border-color: var(--navy);
+      color: #FFFFFF;
+      box-shadow: 0 14px 32px rgba(26, 44, 80, 0.22);
+    }
+
+    .back-to-top:hover svg {
+      transform: translateY(-2px);
+    }
+
+    .back-to-top:active {
+      transform: translateY(1px);
+    }
+
+    .back-to-top:focus-visible {
+      outline: 2px solid var(--navy);
+      outline-offset: 3px;
+    }
+
+    /* ==========================================================================
        Reveal Motion (Gentle Needle-Drop Fade-In)
        ========================================================================== */
     .reveal {
@@ -2266,6 +2380,10 @@
         transform: none;
       }
       .carousel-track {
+        transition: none;
+      }
+      .back-to-top,
+      .back-to-top svg {
         transition: none;
       }
     }
@@ -2334,6 +2452,163 @@
       }
     }
 
+    /* Mobile Typography Readability & Back-to-Top Spacing (<= 768px) */
+    @media (max-width: 768px) {
+      .brand-logo {
+        gap: 8px;
+      }
+
+      .brand-logo-mark {
+        width: 26px;
+        height: 26px;
+      }
+
+      .hero-meta {
+        font-size: 11.5px;
+      }
+
+      .hero-sub {
+        font-size: 18px;
+      }
+
+      .hero-note {
+        font-size: 15.5px;
+      }
+
+      .section-index {
+        font-size: 12px;
+      }
+
+      .section-subtitle {
+        font-size: 14px;
+      }
+
+      .product-catalogue {
+        font-size: 12px;
+      }
+
+      .product-badge {
+        font-size: 11.5px;
+      }
+
+      .product-reading {
+        font-size: 13.5px;
+      }
+
+      .product-tagline {
+        font-size: 17.5px;
+      }
+
+      .product-desc {
+        font-size: 15.5px;
+      }
+
+      .product-callout-trigger {
+        font-size: 14.5px;
+      }
+
+      .product-callout-trigger-cta {
+        font-size: 12.5px;
+      }
+
+      .spec-tag {
+        font-size: 13px;
+      }
+
+      .btn {
+        font-size: 14.5px;
+      }
+
+      .product-pricing {
+        font-size: 14px;
+      }
+
+      .stage-caption {
+        font-size: 11.5px;
+      }
+
+      .philosophy-num {
+        font-size: 12px;
+      }
+
+      .philosophy-title {
+        font-size: 28px;
+      }
+
+      .philosophy-jp {
+        font-size: 15px;
+      }
+
+      .philosophy-body {
+        font-size: 15px;
+      }
+
+      .contact-lead {
+        font-size: 17.5px;
+      }
+
+      .contact-desc {
+        font-size: 15px;
+      }
+
+      .contact-box-label {
+        font-size: 11.5px;
+      }
+
+      .form-label {
+        font-size: 12px;
+      }
+
+      .form-label-jp {
+        font-size: 13px;
+      }
+
+      .form-control {
+        font-size: 16px;
+      }
+
+      .contact-sublinks {
+        font-size: 14px;
+      }
+
+      .feature-modal-kicker {
+        font-size: 11.5px;
+      }
+
+      .feature-modal-lead {
+        font-size: 14.5px;
+      }
+
+      .product-callout-list li {
+        font-size: 14.5px;
+      }
+
+      .product-callout-num {
+        font-size: 12px;
+      }
+
+      .product-callout-list strong {
+        font-size: 15.5px;
+      }
+
+      .product-callout-detail {
+        font-size: 14px;
+      }
+
+      .feature-modal-footer .btn {
+        font-size: 14px;
+      }
+
+      .toast {
+        font-size: 13.5px;
+      }
+
+      .back-to-top {
+        right: 16px;
+        bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+      }
+    }
+
     @media (max-width: 560px) {
       .header-inner {
         height: 60px;
@@ -2355,7 +2630,7 @@
 
       .hero-meta {
         margin-bottom: 32px;
-        font-size: 10px;
+        font-size: 11px;
       }
 
       .product-info {
@@ -2408,7 +2683,15 @@
   <header class="site-header">
     <div class="header-inner">
       <a href="#top" class="brand-logo" aria-label="ARTPOP &amp; SONS ホーム">
-        ARTPOP<span class="amp">&amp;</span>SONS
+        <img
+          src="assets/images/brand-logo-mark.png"
+          alt=""
+          width="30"
+          height="30"
+          class="brand-logo-mark"
+          decoding="async"
+        />
+        <span class="brand-logo-text">ARTPOP<span class="amp">&amp;</span>SONS</span>
       </a>
 
       <div class="header-right">
@@ -2578,7 +2861,7 @@
                 </p>
                 <div class="product-actions product-actions--secondary">
                   <a href="wplus/" class="btn btn--outline">
-                    <span>サポート情報</span>
+                    <span>サポート・プライバシーポリシー</span>
                     <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                   </a>
                 </div>
@@ -2983,7 +3266,7 @@
 
             <div class="contact-sublinks">
               <a href="wplus/">
-                W+ サポート情報 &rarr;
+                W+ サポート・プライバシーポリシー &rarr;
               </a>
               <a href="kuu/">
                 Kuu サポート・プライバシーポリシー &rarr;
@@ -3007,6 +3290,20 @@
       &copy; 2026 ARTPOP &amp; SONS
     </div>
   </footer>
+
+  <!-- Back to Top Button -->
+  <button
+    type="button"
+    class="back-to-top"
+    id="backToTopBtn"
+    aria-label="ページの先頭へ戻る"
+    title="ページの先頭へ戻る"
+  >
+    <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+      <path d="M10 15.5V4.5" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+      <path d="M5 9.25L10 4.25L15 9.25" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" />
+    </svg>
+  </button>
 
   <!-- W+ iOS App Features Modal -->
   <div
@@ -3150,10 +3447,11 @@
         revealTargets.forEach((el) => observer.observe(el));
       }
 
-      /* 2. Scroll Progress Rail & Active Section Highlight */
+      /* 2. Scroll Progress Rail, Active Section Highlight & Back-to-Top */
       const railFill = document.getElementById('scrollRailFill');
       const railDots = document.querySelectorAll('.rail-dot');
       const navLinks = document.querySelectorAll('.site-nav a');
+      const backToTopBtn = document.getElementById('backToTopBtn');
       const sectionIds = ['top', 'works', 'attitude', 'contact'];
 
       function updateScrollUI() {
@@ -3163,6 +3461,10 @@
 
         if (railFill) {
           railFill.style.height = progress + '%';
+        }
+
+        if (backToTopBtn) {
+          backToTopBtn.classList.toggle('is-visible', scrollTop > 360);
         }
 
         let currentId = 'top';
@@ -3182,6 +3484,15 @@
         navLinks.forEach((link) => {
           const hrefId = link.getAttribute('href').replace('#', '');
           link.classList.toggle('is-current', hrefId === currentId);
+        });
+      }
+
+      if (backToTopBtn) {
+        backToTopBtn.addEventListener('click', () => {
+          window.scrollTo({
+            top: 0,
+            behavior: prefersReduced ? 'auto' : 'smooth'
+          });
         });
       }
 
