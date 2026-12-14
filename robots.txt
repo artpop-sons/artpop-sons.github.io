@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /w/index-test.html
+Disallow: /w/notice-test.html
+Disallow: /w/org_data/
+Disallow: /w/pbp_reports/
+
+Sitemap: https://artpop-sons.github.io/sitemap.xml
+Sitemap: https://artpop-sons.github.io/w/sitemap.xml
