@@ -1,0 +1,237 @@
+/* ==========================================================================
+   ARTPOP & SONS — Shared Responsive Header Navigation (Mobile Toggle)
+   Desktop (>= 769px): Inline horizontal navigation
+   Mobile  (<= 768px): Minimal toggle button + dropdown overlay menu
+   ========================================================================== */
+
+.nav-toggle {
+  display: none;
+  appearance: none;
+  -webkit-appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  padding: 0;
+  margin: 0 -8px 0 0;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  color: var(--ink);
+  position: relative;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  border-radius: 2px;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.nav-toggle:hover {
+  background: rgba(20, 20, 22, 0.04);
+}
+
+.nav-toggle:focus-visible {
+  outline: 1.5px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.nav-toggle-box {
+  position: relative;
+  width: 18px;
+  height: 12px;
+  display: block;
+}
+
+.nav-toggle-line {
+  position: absolute;
+  left: 0;
+  width: 18px;
+  height: 1.25px;
+  background: currentColor;
+  border-radius: 1px;
+  transition:
+    transform 0.28s var(--ease-needle, cubic-bezier(0.22, 1, 0.36, 1)),
+    opacity 0.2s ease,
+    top 0.28s var(--ease-needle, cubic-bezier(0.22, 1, 0.36, 1));
+}
+
+.nav-toggle-line:nth-child(1) {
+  top: 0;
+}
+
+.nav-toggle-line:nth-child(2) {
+  top: 5.5px;
+}
+
+.nav-toggle-line:nth-child(3) {
+  top: 11px;
+}
+
+/* Open state: smooth morph into minimalist × */
+.site-header.is-nav-open .nav-toggle-line:nth-child(1) {
+  top: 5.5px;
+  transform: rotate(45deg);
+}
+
+.site-header.is-nav-open .nav-toggle-line:nth-child(2) {
+  opacity: 0;
+  transform: scaleX(0);
+}
+
+.site-header.is-nav-open .nav-toggle-line:nth-child(3) {
+  top: 5.5px;
+  transform: rotate(-45deg);
+}
+
+/* Mobile-only link inside nav (e.g. Studio Top back link on app pages) */
+.site-nav .site-nav-back {
+  display: none;
+}
+
+/* ==========================================================================
+   Mobile Breakpoint (<= 768px)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .site-header {
+    position: sticky;
+    top: 3px;
+  }
+
+  .header-inner {
+    height: 60px;
+    padding: 0 20px;
+    gap: 12px;
+  }
+
+  .brand-logo {
+    font-size: 18.5px;
+    letter-spacing: 0.12em;
+    min-width: 0;
+  }
+
+  .header-right {
+    gap: 0;
+    margin-left: auto;
+  }
+
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  /* Dropdown overlay panel directly beneath sticky header */
+  .site-nav {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 149;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    padding: 8px 20px 16px;
+    background: rgba(248, 248, 246, 0.97);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--hairline-soft);
+    border-bottom: 1px solid var(--hairline);
+    box-shadow: 0 18px 36px rgba(20, 20, 22, 0.08);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-6px);
+    transition:
+      opacity 0.24s var(--ease-needle, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 0.28s var(--ease-needle, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0.24s;
+  }
+
+  .site-header.is-nav-open .site-nav {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition:
+      opacity 0.24s var(--ease-needle, cubic-bezier(0.22, 1, 0.36, 1)),
+      transform 0.28s var(--ease-needle, cubic-bezier(0.22, 1, 0.36, 1)),
+      visibility 0s linear 0s;
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 4px;
+    font-size: 12.5px;
+    letter-spacing: 0.1em;
+    color: var(--ink-secondary);
+    border-bottom: 1px solid var(--hairline-soft);
+  }
+
+  .site-nav a:last-child {
+    border-bottom: none;
+  }
+
+  .site-nav a::after {
+    display: none;
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible,
+  .site-nav a.is-current {
+    color: var(--ink);
+  }
+
+  .site-nav a.is-current {
+    font-weight: 500;
+  }
+
+  .site-nav a.is-current::before {
+    content: '';
+    display: inline-block;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--accent, var(--vermilion, #D94E24));
+    margin-right: 10px;
+    flex-shrink: 0;
+  }
+
+  .site-nav a.is-current {
+    justify-content: flex-start;
+  }
+
+  .site-nav .site-nav-back {
+    display: flex;
+    padding-top: 15px;
+    border-bottom: none;
+    color: var(--ink-muted);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: none;
+  }
+
+  .site-nav .site-nav-back:hover {
+    color: var(--ink);
+  }
+}
+
+@media (max-width: 560px) {
+  .header-inner {
+    padding: 0 18px;
+  }
+
+  .brand-logo {
+    font-size: 18px;
+  }
+
+  .site-nav {
+    padding: 8px 18px 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-toggle-line,
+  .site-nav {
+    transition: none !important;
+  }
+}
