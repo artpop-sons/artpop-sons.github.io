@@ -1,2 +1,6 @@
 .DS_Store
 **/.DS_Store
+
+# 素材用オリジナル画像（Web公開・Git管理不要）
+original_data/
+
