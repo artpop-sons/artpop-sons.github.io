@@ -3,6 +3,7 @@
    Aligned with /artpop/index.html ("Comme des Garçons × Apple" Editorial)
    ========================================================================== */
 :root {
+  color-scheme: only light;
   --bg: #F8F8F6;
   --surface: #FFFFFF;
   --surface-tint: #F2F1EC;
