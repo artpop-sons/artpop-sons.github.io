@@ -613,6 +613,15 @@
       background: var(--forest);
     }
 
+    .product-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 11px;
+      flex-shrink: 0;
+      align-self: center;
+      box-shadow: 0 0 0 1px var(--hairline);
+    }
+
     .product-header {
       display: flex;
       align-items: baseline;
@@ -1109,6 +1118,32 @@
       background: var(--ink);
       color: #FFFFFF;
       border-color: var(--ink);
+    }
+
+    /* App Store Official Badge CTA (W+ モーダルと統一) */
+    .app-store-badge-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      line-height: 0;
+      transition: opacity 0.2s ease, transform 0.16s ease;
+    }
+
+    .app-store-badge-link:hover {
+      opacity: 0.86;
+      transform: translateY(-1px);
+    }
+
+    .app-store-badge-link:active {
+      transform: translateY(0);
+    }
+
+    .app-store-badge-img {
+      display: block;
+      height: 44px;
+      width: auto;
+      aspect-ratio: 144 / 42;
     }
 
     /* ==========================================================================
@@ -2644,6 +2679,10 @@
         align-items: stretch;
       }
 
+      .product-actions .app-store-badge-link {
+        align-self: flex-start;
+      }
+
       .contact-box {
         padding: 24px 20px;
       }
@@ -2803,6 +2842,7 @@
                 </div>
 
                 <div class="product-header">
+                  <img src="wplus/icon.png" alt="" class="product-icon" width="48" height="48" decoding="async" aria-hidden="true" />
                   <h3 class="product-name">W+</h3>
                   <span class="product-reading">ダブリュー・プラス</span>
                 </div>
@@ -2849,14 +2889,22 @@
                     <span>Webサイトを開く</span>
                     <span class="btn-arrow" aria-hidden="true">&rarr;</span>
                   </a>
-                  <button
-                    type="button"
-                    class="btn btn--coming-wplus"
-                    id="wplusComingSoonBtn"
-                    aria-label="App Store 準備中"
+                  <a
+                    href="https://apps.apple.com/jp/app/id6846984143"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="app-store-badge-link"
+                    aria-label="W+ を App Store からダウンロード"
                   >
-                    <span>App Store（準備中 / Coming Soon）</span>
-                  </button>
+                    <img
+                      src="assets/images/app-store-badge-ja.svg"
+                      alt="App Storeからダウンロード"
+                      width="144"
+                      height="42"
+                      class="app-store-badge-img"
+                      decoding="async"
+                    />
+                  </a>
                 </div>
                 <p class="product-pricing">
                   <strong>無料</strong>（アプリ内課金なし・すべての機能をお使いいただけます）
@@ -2930,6 +2978,7 @@
                 </div>
 
                 <div class="product-header">
+                  <img src="kuu/icon.png" alt="" class="product-icon" width="48" height="48" decoding="async" aria-hidden="true" />
                   <h3 class="product-name">Kuu</h3>
                   <span class="product-reading">クー</span>
                 </div>
@@ -2953,14 +3002,22 @@
 
               <div class="product-footer">
                 <div class="product-actions">
-                  <button
-                    type="button"
-                    class="btn btn--coming"
-                    id="kuuComingSoonBtn"
-                    aria-label="App Store 準備中"
+                  <a
+                    href="https://apps.apple.com/jp/app/id6846969262"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="app-store-badge-link"
+                    aria-label="Kuu を App Store からダウンロード"
                   >
-                    <span>App Store（準備中 / Coming Soon）</span>
-                  </button>
+                    <img
+                      src="assets/images/app-store-badge-ja.svg"
+                      alt="App Storeからダウンロード"
+                      width="144"
+                      height="42"
+                      class="app-store-badge-img"
+                      decoding="async"
+                    />
+                  </a>
                 </div>
                 <p class="product-pricing">
                   <strong>無料</strong>（アプリ内課金なし・すべての機能をお使いいただけます）
@@ -3034,6 +3091,7 @@
                 </div>
 
                 <div class="product-header">
+                  <img src="avant/icon.png" alt="" class="product-icon" width="48" height="48" decoding="async" aria-hidden="true" />
                   <h3 class="product-name">avant</h3>
                   <span class="product-reading">アヴァン</span>
                 </div>
@@ -3057,14 +3115,22 @@
 
               <div class="product-footer">
                 <div class="product-actions">
-                  <button
-                    type="button"
-                    class="btn btn--coming-avant"
-                    id="avantComingSoonBtn"
-                    aria-label="App Store 準備中"
+                  <a
+                    href="https://apps.apple.com/jp/app/id6846962344"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="app-store-badge-link"
+                    aria-label="avant を App Store からダウンロード"
                   >
-                    <span>App Store（準備中 / Coming Soon）</span>
-                  </button>
+                    <img
+                      src="assets/images/app-store-badge-ja.svg"
+                      alt="App Storeからダウンロード"
+                      width="144"
+                      height="42"
+                      class="app-store-badge-img"
+                      decoding="async"
+                    />
+                  </a>
                 </div>
                 <p class="product-pricing">
                   <strong>無料</strong>（アプリ内課金なし・すべての機能をお使いいただけます）
@@ -3398,14 +3464,22 @@
       </div>
 
       <div class="feature-modal-footer">
-        <button
-          type="button"
-          class="btn btn--coming-wplus"
-          id="wplusModalComingSoonBtn"
-          aria-label="App Store 準備中"
+        <a
+          href="https://apps.apple.com/jp/app/id6846984143"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="app-store-badge-link"
+          aria-label="W+ を App Store からダウンロード"
         >
-          <span>App Store（準備中 / Coming Soon）</span>
-        </button>
+          <img
+            src="assets/images/app-store-badge-ja.svg"
+            alt="App Storeからダウンロード"
+            width="144"
+            height="42"
+            class="app-store-badge-img"
+            decoding="async"
+          />
+        </a>
         <button type="button" class="btn btn--outline" data-modal-close>
           <span>閉じる</span>
         </button>
@@ -3569,20 +3643,7 @@
         });
       }
 
-      /* 5. Coming Soon Gentle Feedback */
-      const wplusComingBtn = document.getElementById('wplusComingSoonBtn');
-      const wplusModalComingBtn = document.getElementById('wplusModalComingSoonBtn');
-      const showWplusComingToast = () => {
-        showToast('W+ iOSアプリ版は現在 App Store 公開に向けて準備中です');
-      };
-      if (wplusComingBtn) {
-        wplusComingBtn.addEventListener('click', showWplusComingToast);
-      }
-      if (wplusModalComingBtn) {
-        wplusModalComingBtn.addEventListener('click', showWplusComingToast);
-      }
-
-      /* 5b. W+ iOS App Features Modal */
+      /* 5. W+ iOS App Features Modal */
       const wplusModal = document.getElementById('wplusFeaturesModal');
       const wplusOpenBtn = document.getElementById('wplusFeaturesOpenBtn');
       const wplusVideo = document.getElementById('wplusQuizVideo');
@@ -3631,20 +3692,6 @@
           if (e.key === 'Escape' && wplusModal.classList.contains('is-open')) {
             closeWplusModal();
           }
-        });
-      }
-
-      const kuuComingBtn = document.getElementById('kuuComingSoonBtn');
-      if (kuuComingBtn) {
-        kuuComingBtn.addEventListener('click', () => {
-          showToast('Kuu は現在 App Store 公開に向けて準備中です');
-        });
-      }
-
-      const avantComingBtn = document.getElementById('avantComingSoonBtn');
-      if (avantComingBtn) {
-        avantComingBtn.addEventListener('click', () => {
-          showToast('avant は現在 App Store 公開に向けて準備中です');
         });
       }
 
